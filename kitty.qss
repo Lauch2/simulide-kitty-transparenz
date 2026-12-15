@@ -1,0 +1,539 @@
+/* Transparent-Modus v3: Hintergrund ueberall entfernt.
+   Alle Flaechen transparent oder nur Resta-alpha, Text/Icons/Borders bleiben.
+   Canvas-Fuellung ist in simulide-patched per Binary-Patch auf Alpha 0
+   gesetzt (dark[0]/light[0] + Palette Base/Window/Button).
+   Menues behalten fast deckenden Grund, sonst unleserlich als Popup. */
+
+QWidget, QMainWindow, QDialog {
+    background-color: transparent;
+    color: #d6deeb;
+}
+
+QMenuBar {
+    background-color: transparent;
+    color: #d6deeb;
+}
+
+QMenuBar::item:selected {
+    background-color: rgba(40, 53, 87, 0.85);
+    color: #ffffff;
+}
+
+QMenu {
+    background-color: rgba(30, 34, 48, 0.94);
+    color: #d6deeb;
+    border: 1px solid rgba(122, 132, 172, 0.7);
+}
+
+QMenu::item:selected {
+    background-color: rgba(40, 53, 87, 0.95);
+    color: #ffffff;
+}
+
+QToolBar {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(122, 132, 172, 0.35);
+}
+
+QToolBar QToolButton:hover {
+    background-color: rgba(40, 53, 87, 0.75);
+    border-radius: 4px;
+}
+
+QPushButton {
+    background-color: transparent;
+    color: #d6deeb;
+    border: 1px solid rgba(122, 132, 172, 0.65);
+    border-radius: 4px;
+    padding: 3px 10px;
+}
+
+QPushButton:hover {
+    background-color: rgba(40, 53, 87, 0.7);
+}
+
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background-color: transparent;
+    color: #d6deeb;
+    border: 1px solid rgba(122, 132, 172, 0.55);
+    selection-background-color: #283457;
+    selection-color: #ffffff;
+}
+
+QComboBox QAbstractItemView {
+    background-color: rgba(30, 34, 48, 0.96);
+    color: #d6deeb;
+    selection-background-color: #283457;
+}
+
+QTreeView, QTreeWidget, QListView, QListWidget,
+QTableView, QTableWidget {
+    background-color: transparent;
+    color: #d6deeb;
+    alternate-background-color: transparent;
+    border: none;
+}
+
+QTreeView::item, QTreeWidget::item, QListView::item, QListWidget::item {
+    background-color: transparent;
+    color: #d6deeb;
+    border: none;
+}
+
+QTreeView::item:selected, QTreeWidget::item:selected,
+QListView::item:selected, QListWidget::item:selected {
+    background-color: rgba(40, 53, 87, 0.85);
+    color: #ffffff;
+}
+
+QHeaderView::section {
+    background-color: transparent;
+    color: #d6deeb;
+    border: 1px solid rgba(122, 132, 172, 0.4);
+}
+
+QTextEdit, QPlainTextEdit {
+    background-color: transparent;
+    color: #d6deeb;
+    selection-background-color: #283457;
+    selection-color: #ffffff;
+    border: none;
+}
+
+QTabBar::tab {
+    background-color: transparent;
+    color: #a9b1d6;
+    border: 1px solid rgba(122, 132, 172, 0.4);
+    border-bottom: none;
+}
+
+QTabBar::tab:selected {
+    background-color: transparent;
+    color: #ffffff;
+}
+
+QTabWidget::pane {
+    background-color: transparent;
+    border: 1px solid rgba(122, 132, 172, 0.4);
+}
+
+QDockWidget::title {
+    background-color: transparent;
+    color: #d6deeb;
+    border-bottom: 1px solid rgba(122, 132, 172, 0.35);
+}
+
+QStatusBar {
+    background-color: transparent;
+    color: #a9b1d6;
+}
+
+QToolTip {
+    background-color: rgba(30, 34, 48, 0.96);
+    color: #d6deeb;
+    border: 1px solid rgba(122, 132, 172, 0.7);
+}
+
+QGraphicsView {
+    background: transparent;
+    border: none;
+}
+
+QScrollBar:vertical, QScrollBar:horizontal {
+    background-color: transparent;
+    border: none;
+}
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background-color: rgba(122, 132, 172, 0.6);
+    border-radius: 5px;
+}
+
+QScrollBar::add-line, QScrollBar::sub-line {
+    background: none;
+    border: none;
+    height: 0px;
+    width: 0px;
+}
+
+QSplitter::handle {
+    background-color: rgba(122, 132, 172, 0.25);
+}
+
+QPlainTextEdit, QTextEdit {
+    background-color: rgba(26, 27, 38, 0.45);
+}
+QPlainTextEdit QAbstractScrollArea, QTextEdit QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.45);
+}
+QDockWidget {
+    background-color: transparent;
+}
+
+/* Kitty-Abgleich (current-theme.conf): Tabs, Selection, Buttons.
+   Spaetere Regeln ueberschreiben die Basis oben. */
+QTabBar::tab:selected {
+    background-color: #7aa2f7;
+    color: #16161e;
+}
+QTabBar::tab:!selected {
+    background-color: rgba(41, 46, 66, 0.45);
+    color: #545c7e;
+}
+QPushButton {
+    background-color: rgba(41, 46, 66, 0.45);
+    color: #c0caf5;
+    border: 1px solid rgba(65, 72, 104, 0.55);
+}
+QPushButton:hover {
+    background-color: rgba(122, 162, 247, 0.35);
+    color: #c0caf5;
+}
+QPushButton:disabled {
+    color: #545c7e;
+    background-color: rgba(41, 46, 66, 0.3);
+}
+QLineEdit, QTextEdit, QPlainTextEdit, QTreeView, QTreeWidget,
+QListView, QListWidget {
+    selection-background-color: rgba(40, 53, 87, 0.9);
+    selection-color: #c0caf5;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background-color: rgba(65, 72, 104, 0.7);
+}
+QLabel {
+    color: #c0caf5;
+}
+QToolBar {
+    color: #c0caf5;
+}
+
+/* Iteration 1 (Nutzer-Feedback): Liste/Editor dunkler, Log nur leicht dunkler.
+   Canvas-Aufhellung kommt aus Patch v5 (#24283b). */
+QTreeView, QTreeWidget, QListView, QListWidget {
+    background-color: rgba(26, 27, 38, 0.72);
+}
+QTreeView QAbstractScrollArea, QTreeWidget QAbstractScrollArea,
+QListView QAbstractScrollArea, QListWidget QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.72);
+}
+QPlainTextEdit {
+    background-color: rgba(26, 27, 38, 0.72);
+}
+QPlainTextEdit QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.72);
+}
+QTextEdit {
+    background-color: rgba(26, 27, 38, 0.55);
+}
+QTextEdit QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.55);
+}
+
+/* Iteration 2: alle Bereiche an die Top-Leiste angleichen.
+   Zielwert leere Top-Leiste: Median RGB (30,31,43). */
+QTreeView, QTreeWidget, QListView, QListWidget {
+    background-color: rgba(26, 27, 38, 0.88);
+}
+QTreeView QAbstractScrollArea, QTreeWidget QAbstractScrollArea,
+QListView QAbstractScrollArea, QListWidget QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.88);
+}
+QPlainTextEdit {
+    background-color: rgba(26, 27, 38, 0.80);
+}
+QPlainTextEdit QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.80);
+}
+QTextEdit {
+    background-color: rgba(26, 27, 38, 0.85);
+}
+QTextEdit QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.85);
+}
+QDockWidget {
+    background-color: rgba(26, 27, 38, 0.50);
+}
+
+/* Iteration 3: Liste/Editor zurueckgenommen (waeren zu dunkel geworden),
+   Logbereich unveraendert aus Iteration 2 (0.85). */
+QTreeView, QTreeWidget, QListView, QListWidget {
+    background-color: rgba(26, 27, 38, 0.65);
+}
+QTreeView QAbstractScrollArea, QTreeWidget QAbstractScrollArea,
+QListView QAbstractScrollArea, QListWidget QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.65);
+}
+QPlainTextEdit {
+    background-color: rgba(26, 27, 38, 0.68);
+}
+QPlainTextEdit QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.68);
+}
+
+/* Iteration 4: Liste heller zurueck, Editor-Viewport gezielt abdunkeln.
+   #qt_scrollarea_viewport trifft den Viewport aller ScrollAreas
+   (Editor, Liste, Log) - deshalb Widget-Overlays daneben reduziert. */
+QTreeView, QTreeWidget, QListView, QListWidget {
+    background-color: rgba(26, 27, 38, 0.35);
+}
+QPlainTextEdit {
+    background-color: rgba(26, 27, 38, 0.35);
+}
+QTextEdit {
+    background-color: rgba(26, 27, 38, 0.30);
+}
+QAbstractScrollArea, #qt_scrollarea_viewport {
+    background-color: rgba(26, 27, 38, 0.55);
+}
+
+/* Iteration 5: uebrige Bereiche an die Top-Leiste angleichen.
+   Nicht anfassen: Component-List (QTree, perfekt) und Log
+   (QTextEdit/OutPanelText-Viewport, perfekt). */
+CodeEditor, CodeEditor QWidget, CodeEditor QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.55);
+}
+Console, Console QWidget, Console QAbstractScrollArea {
+    background-color: rgba(26, 27, 38, 0.45);
+}
+InfoWidget {
+    background-color: rgba(26, 27, 38, 0.55);
+}
+RamTable, PlotDisplay {
+    background-color: rgba(26, 27, 38, 0.45);
+}
+
+/* Iteration 6: nur Editor-Viewport und Simulationsinfo abdunkeln.
+   #qt_scrollarea_viewport als Nachfahre von CodeEditor gehoert nur
+   zum Editor-Viewport (Liste/Log behalten ihre perfekten Werte). */
+CodeEditor #qt_scrollarea_viewport {
+    background-color: rgba(26, 27, 38, 0.85);
+}
+CodeEditor {
+    background-color: rgba(26, 27, 38, 0.85);
+}
+InfoWidget {
+    background-color: rgba(26, 27, 38, 0.85);
+}
+
+/* Iteration 7: leere Editor-Tabflaeche + InfoWidget-Kinder abdunkeln.
+   Die helle rechte Flaeche ist die Tab-Pane ohne geoeffnete Datei;
+   InfoWidget-Labels haben eigene .ui-Paletten. */
+QTabWidget::pane {
+    background-color: rgba(26, 27, 38, 0.75);
+}
+DocPage, EditorWidget {
+    background-color: rgba(26, 27, 38, 0.75);
+}
+CodeEditor, CodeEditor QWidget {
+    background-color: rgba(26, 27, 38, 0.75);
+}
+InfoWidget, InfoWidget QWidget, InfoWidget QLabel {
+    background-color: rgba(26, 27, 38, 0.85);
+}
+
+/* Iteration 8: Component-List wieder aufhellen (Tab-Pane hatte sie
+   mit abgedunkelt), InfoWidget-Labels transparent fuer einheitliche
+   Flaeche ohne dunkle Boxen um Buchstaben. Log/Editor/Canvas unveraendert. */
+QTreeView, QTreeWidget, QListView, QListWidget {
+    background-color: rgba(26, 27, 38, 0.10);
+}
+QTreeView QAbstractScrollArea, QTreeWidget QAbstractScrollArea,
+QListView QAbstractScrollArea, QListWidget QAbstractScrollArea,
+QTreeView #qt_scrollarea_viewport, QTreeWidget #qt_scrollarea_viewport,
+QListView #qt_scrollarea_viewport, QListWidget #qt_scrollarea_viewport {
+    background-color: rgba(26, 27, 38, 0.15);
+}
+InfoWidget QLabel {
+    background-color: transparent;
+}
+
+/* Iteration 9: Komponentenliste vollstaendig einheitlich.
+   Scrollbar-Schiene im Baum und Tab-Leiste des Seitenpanels
+   auf denselben Alpha-Stapel wie die Baumflaeche bringen
+   (Pane 0.75 + Widget 0.10 + Flaeche 0.15). Kategorien und
+   Suchfeld waren bereits gleichauf (TreeItem-Brush wird von
+   der transparenten ::item-Regel ueberschrieben). */
+QTreeWidget QScrollBar, QTreeView QScrollBar {
+    background-color: rgba(26, 27, 38, 0.15);
+}
+QSplitter QTabWidget QTabBar::tab,
+QSplitter QTabWidget QTabBar::tab:selected {
+    background-color: rgba(26, 27, 38, 0.80);
+}
+
+/* Iteration 10: Scrollbar-Schiene selbst (sub-page/add-page)
+   im Baum gleichziehen - Widget-Hintergrund allein malt die
+   Schiene in Fusion nicht. Gleiches Alpha 0.15 wie Viewport. */
+QTreeWidget QScrollBar::sub-page:vertical,
+QTreeView QScrollBar::sub-page:vertical,
+QTreeWidget QScrollBar::add-page:vertical,
+QTreeView QScrollBar::add-page:vertical,
+QTreeWidget QScrollBar::sub-page:horizontal,
+QTreeView QScrollBar::sub-page:horizontal,
+QTreeWidget QScrollBar::add-page:horizontal,
+QTreeView QScrollBar::add-page:horizontal {
+    background-color: rgba(26, 27, 38, 0.15);
+}
+
+/* Rot-Diagnose entfernt (Iteration 11: Window-Alpha im Patch). */
+
+/* Iteration 12: Scrollbar-Widget-Hintergrund im Baum mit
+   hoeherer Spezifitaet als die Basisregel
+   QScrollBar:vertical (transparent) - sonst gewinnt die
+   Basis. Fusion malt die Schiene als halbdeckende Schicht
+   ueber den Widget-Hintergrund, daher wirkt das Alpha
+   gedaempft. Gleiches Alpha wie der Tree-Viewport. */
+QTreeWidget QScrollBar:vertical, QTreeView QScrollBar:vertical,
+QTreeWidget QScrollBar:horizontal, QTreeView QScrollBar:horizontal {
+    background-color: rgba(26, 27, 38, 0.15);
+}
+
+/* Iteration 13: Die Scrollbar-Schiene im Baum folgt der
+   Handle-Farbe (Fusion leitet die Schienenfarbe aus der
+   Handle-Regel ab und malt sie dunkler um 105). Handle-
+   Farbe so gewaehlt, dass die Schiene auf der Baumflaeche
+   liegt; leicht transparent, damit sie der Tapete wie die
+   Baumflaeche folgt. Griff bleibt ueber die Outline-Linie
+   erkennbar. */
+QTreeWidget QScrollBar::handle:vertical,
+QTreeView QScrollBar::handle:vertical,
+QTreeWidget QScrollBar::handle:horizontal,
+QTreeView QScrollBar::handle:horizontal {
+    background-color: rgba(38, 40, 52, 0.85);
+}
+
+/* Iteration 14: Vollangleichung. Alle Bereiche zeigen nur
+   noch die Palette-Window-Schicht (Alpha 115) ueber der
+   Tapete. Zusatzschichten aus Iterationen 1-13 auf
+   transparent zurueckgesetzt. Log: einzelne Schicht 0.44
+   ueber seiner (35,30,60)-Basis. Canvas per Patch kitty7
+   (darkColors[0] Alpha 0) ebenfalls nur noch Viewport-
+   Hintergrund. Scrollbar-Griffe der Hauptbereiche auf
+   rgba(27,28,40,0.18) (Fusion leitet die Schienenfarbe
+   aus der Handle-Farbe ab). */
+QTabWidget::pane {
+    background-color: transparent;
+}
+QTreeView, QTreeWidget, QListView, QListWidget,
+QTreeView QAbstractScrollArea, QTreeWidget QAbstractScrollArea,
+QListView QAbstractScrollArea, QListWidget QAbstractScrollArea,
+QTreeView #qt_scrollarea_viewport, QTreeWidget #qt_scrollarea_viewport,
+QListView #qt_scrollarea_viewport, QListWidget #qt_scrollarea_viewport,
+QAbstractScrollArea, #qt_scrollarea_viewport {
+    background-color: transparent;
+}
+CodeEditorPlaceholder {
+    background-color: transparent;
+}
+QSplitter QTabWidget QTabBar::tab,
+QSplitter QTabWidget QTabBar::tab:selected {
+    background-color: transparent;
+}
+CodeEditor, CodeEditor QWidget, CodeEditor QPlainTextEdit,
+CodeEditor #qt_scrollarea_viewport {
+    background-color: transparent;
+}
+InfoWidget, InfoWidget QWidget, InfoWidget QLabel {
+    background-color: transparent;
+}
+QPlainTextEdit, QTextEdit,
+QPlainTextEdit QAbstractScrollArea, QTextEdit QAbstractScrollArea {
+    background-color: transparent;
+}
+OutPanelText {
+    background-color: rgba(26, 27, 38, 0.44);
+}
+OutPanelText #qt_scrollarea_viewport {
+    background-color: transparent;
+}
+QSplitter::handle {
+    background-color: transparent;
+}
+QTreeWidget QScrollBar, QTreeView QScrollBar,
+QTreeWidget QScrollBar:vertical, QTreeView QScrollBar:vertical,
+QTreeWidget QScrollBar:horizontal, QTreeView QScrollBar:horizontal {
+    background-color: transparent;
+}
+QTreeWidget QScrollBar::handle:vertical,
+QTreeView QScrollBar::handle:vertical,
+QTreeWidget QScrollBar::handle:horizontal,
+QTreeView QScrollBar::handle:horizontal,
+OutPanelText QScrollBar::handle:vertical,
+OutPanelText QScrollBar::handle:horizontal,
+CodeEditor QScrollBar::handle:vertical,
+CodeEditor QScrollBar::handle:horizontal {
+    background-color: rgba(27, 28, 40, 0.18);
+}
+
+OutPanelText {
+    background-color: rgba(26, 27, 38, 0.40);
+}
+
+/* Iteration 15: Restangleichung auf Leistenton (40,35,65)
+   ueber Uni-Hintergrund (35,30,60). Canvas ist per Patch
+   kitty9 deckend exakt dieser Ton (QColor(uint) ignoriert
+   das Alpha-Byte, daher RGB-Wahl). Log-Viewport: einzelne
+   Schicht rgba(45,40,70,0.5) ueber der (35,30,60)-Basis
+   ergibt exakt (40,35,65). Griffe der Haupt-Scrollbars
+   auf rgba(42,37,66,0.9), deren Schienen-Ableitung
+   (darker 105) dann ebenfalls auf dem Zielton liegt. */
+OutPanelText {
+    background-color: transparent;
+}
+OutPanelText #qt_scrollarea_viewport {
+    background-color: rgba(45, 40, 70, 0.5);
+}
+QTreeWidget QScrollBar::handle:vertical,
+QTreeView QScrollBar::handle:vertical,
+QTreeWidget QScrollBar::handle:horizontal,
+QTreeView QScrollBar::handle:horizontal,
+OutPanelText QScrollBar::handle:vertical,
+OutPanelText QScrollBar::handle:horizontal,
+CodeEditor QScrollBar::handle:vertical,
+CodeEditor QScrollBar::handle:horizontal {
+    background-color: rgba(42, 37, 66, 0.9);
+}
+
+QTreeWidget QScrollBar::handle:vertical,
+QTreeView QScrollBar::handle:vertical,
+QTreeWidget QScrollBar::handle:horizontal,
+QTreeView QScrollBar::handle:horizontal,
+CodeEditor QScrollBar::handle:vertical,
+CodeEditor QScrollBar::handle:horizontal {
+    background-color: rgba(42, 37, 66, 0.35);
+}
+
+/* Iteration 18: Angleichung an das Kitty-Fenster daneben
+   (gemessen (34,31,53) ueber Uni (35,30,60), Deckkraft
+   Kitty 0.45). Hauptfenster bekommt eine einzige Schicht
+   rgba(26,27,38,0.45); alle transparenten Flaechen darueber
+   folgen ihr. Canvas per Patch kitty10 exakt (34,31,53).
+   Baum-Griff auf die neue Schienenfarbe nachgezogen. */
+QMainWindow {
+    background-color: rgba(26, 27, 38, 0.45);
+}
+QTreeWidget QScrollBar::handle:vertical,
+QTreeView QScrollBar::handle:vertical,
+QTreeWidget QScrollBar::handle:horizontal,
+QTreeView QScrollBar::handle:horizontal {
+    background-color: rgba(36, 33, 56, 0.35);
+}
+
+QMainWindow {
+    background-color: rgba(37, 34, 53, 0.45);
+}
+
+QMainWindow {
+    background-color: rgba(8, 8, 38, 0.25);
+}
+QTreeWidget QScrollBar::handle:vertical,
+QTreeView QScrollBar::handle:vertical,
+QTreeWidget QScrollBar::handle:horizontal,
+QTreeView QScrollBar::handle:horizontal {
+    background-color: rgba(36, 33, 56, 0.15);
+}
+
+QMainWindow {
+    background-color: rgba(25, 26, 36, 0.32);
+}

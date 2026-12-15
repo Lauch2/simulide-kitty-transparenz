@@ -1,0 +1,11 @@
+extracted/
+wayland-pkg/
+home/
+xdg-data/
+xdg-config/
+*.log
+*.pid
+test-*.png
+backup.sim2
+wall-solid.png
+full-*.png
