@@ -36,7 +36,7 @@ export XDG_CONFIG_HOME="$HERE/xdg-config"
 export QT_QPA_PLATFORM=wayland
 export LD_LIBRARY_PATH="/usr/lib:$PKG/usr/lib"
 export QT_PLUGIN_PATH="$PKG/usr/lib/qt/plugins:/usr/lib/qt/plugins"
-cp "$ROOT/usr/bin/simulide-kitty10" "$BIN" 2>/dev/null || true
+cp "$ROOT/usr/bin/simulide-kitty11" "$BIN" 2>/dev/null || true
 chmod +x "$BIN" 2>/dev/null || true
 mkdir -p "$HOME" "$XDG_DATA_HOME/simulide" "$XDG_CONFIG_HOME"
 

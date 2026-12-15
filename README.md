@@ -78,21 +78,24 @@ section 3):
 
     python3 patch_simulide.py \
       extracted/squashfs-root/usr/bin/simulide.orig \
-      extracted/squashfs-root/usr/bin/simulide-kitty10
+      extracted/squashfs-root/usr/bin/simulide-kitty11
 
 The script verifies every site against the original
 bytes and aborts if the input does not match. With
 --canvas RRGGBB (6 hex digits, e.g. --canvas 221f35)
 the canvas fill color can be set for a different
 target tone; the default is the kitty-matched value
-(34,31,53) from the guide.
+(34,31,53) from the guide. The script also includes the
+icon-whitening patch (iteration 22 in the guide): every
+ThemeManager icon, including the component list glyphs,
+is drawn as a flat white silhouette.
 
 ## Step 4: Start
 
 Close any running SimulIDE instance, delete
 backup.sim2 in the work directory, then:
 
-    ./run-kitty10-transparent.sh
+    ./run-kitty11-transparent.sh
 
 The launcher copies the patched version into the slot
 usr/bin/simulide, redirects HOME and the XDG paths
@@ -117,6 +120,27 @@ original background (swaybg with the command from
 your own Hyprland config, typically swaybg -i with
 the wallpaper file).
 
+## Optional: install system-wide
+
+Instead of the /tmp slot binary, the adjusted build can
+become the installed simulide: copy the patched binary
+to /opt/simulide-v2-kitty/usr/bin/simulide (plus its
+usr/translations folder, the wayland-pkg tree and
+kitty.qss next to it) and put a small wrapper script
+as /usr/local/bin/simulide that executes it with
+QT_QPA_PLATFORM=wayland, LD_LIBRARY_PATH and
+QT_PLUGIN_PATH pointing at the /tmp wayland package
+copies and -stylesheet kitty.qss. Seed theme=1 in the
+real simulide.ini once. /usr/local/bin precedes
+/usr/bin in PATH, so the plain simulide command (and
+the desktop entry) then start the adjusted version;
+removing the wrapper restores the package binary.
+Also copy the current compList.xml into the real
+config folder (~/.local/share/simulide/) if an old
+compList.ini is present there - with the old config
+the passive/active list icons are created after the
+theme application and stay dark (guide section 11).
+
 ## Other transparency values
 
 Kitty side: change background_opacity in kitty.conf.
@@ -137,7 +161,7 @@ sections 8 to 11.
 
 - README.md: this guide.
 - patch_simulide.py: build the binary from the original.
-- run-kitty10-transparent.sh: start (slot copy,
+- run-kitty11-transparent.sh: start (slot copy,
   sandbox, Wayland environment, window wait).
 - kitty.qss: stylesheet (539 lines, iterations 1 to
   21 as appends; effective final rules in guide

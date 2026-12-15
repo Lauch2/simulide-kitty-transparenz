@@ -11,8 +11,9 @@ this document is a measured value from the course
 marked as interpolation.
 
 Short form of the end state (as of iteration 21):
-- Start: /tmp/simulide-v2/run-kitty10-transparent.sh
-- Binary in the slot: simulide-kitty10 (canvas RGB (34,31,53))
+- Start: /tmp/simulide-v2/run-kitty11-transparent.sh
+- Binary in the slot: simulide-kitty11 (canvas RGB (34,31,53),
+  icons flat white, see iteration 22 below)
 - Stylesheet: /tmp/simulide-v2/kitty.qss (539 lines,
   append-only growth, effective rules see appendix B)
 - Main window layer: rgba(25,26,36,0.32) (iteration 21)
@@ -196,6 +197,12 @@ canvas color choice. Bytes per site in BGRAlpha hex:
   (bytes 412328ff) at both canvas sites.
 - simulide-kitty10: canvas RGB (34,31,53) opaque
   (bytes 351f22ff) at both canvas sites.
+- simulide-kitty11: like kitty10, additionally the icon
+  whitening patch in ThemeManager::invertPixmap (both
+  gray checks bypassed, alpha mask turned into an OR
+  with 0x00FFFFFF; every non-transparent pixel becomes
+  flat white with preserved alpha). See iteration 22
+  in section 8.
 - simulide-diag4: palette test colors (base inactive
   red, base active green, window blue, button yellow,
   each alpha 73). simulide-diag7: five test colors
@@ -725,6 +732,26 @@ Iterations 18 to 21 (alignment to the kitty window):
   Result see section 9: all stack surfaces within one
   to two points of kitty on all three backgrounds.
 
+- Iteration 22 (list icons uniformly white): a light
+  theme test launch proved the inversion itself runs in
+  dark mode (source glyphs turn black in light theme).
+  The passive/active glyphs (resistors, sensors,
+  rectifiers, transistors) stayed black even with the
+  bypass patch in the real user profile, because with
+  an old compList.ini present they are built through
+  the installer route after theme application. Copying
+  the current compList.xml into the real config folder
+  (old ini kept as backup) aligned the profile; the
+  glyphs then render white exactly like in the sandbox
+  profile. Patch kitty11 exists for this: bypass both
+  gray checks in invertPixmap and turn the alpha mask
+  (and $0xff000000) into an OR with 0x00FFFFFF, so every
+  non-transparent pixel of every ThemeManager icon
+  becomes flat white with preserved alpha. Power and
+  pause buttons keep their raw QIcon resets (the
+  ThemeManager route is commented out in the source)
+  and stay colored - outside the list scope.
+
 ## 9. Final state (iteration 21, measured)
 
 Measured values are screenshot medians (section 7)
@@ -836,7 +863,7 @@ Canvas (opaque fill):
    E_k (34,31,53)).
 8. Write bytes B, G, R (memory order) at 0x164317 and
    0x164342, alpha byte ff (ignored). Derive a new
-   patch file from simulide-kitty10 (change only
+   patch file from simulide-kitty11 (change only
    these 6 bytes), launcher copy with new cp line.
 9. Deviation over other backgrounds is unavoidable
    and computable: deviation(W) equals s times
@@ -995,7 +1022,7 @@ window. Desktop verification: strip (2980,512) with
    writes the new file. Beforehand check the alpha
    bytes (expectation 0x73 for kitty5 descent).
 3. Start: close the old instance, run launcher
-   run-kitty10-transparent.sh (copies the patch onto
+   run-kitty11-transparent.sh (copies the patch onto
    the slot, sets the sandbox environment, seeds
    theme=1, starts per setsid with kitty.qss).
 4. Solid background: stop swaybg, start swaybg in
@@ -1011,5 +1038,5 @@ window. Desktop verification: strip (2980,512) with
 
 End of the guide. Companion architecture documentation:
 UI-STRUCTURE.md. Active stylesheet file: kitty.qss.
-Active launcher: run-kitty10-transparent.sh.
-Active binary version: simulide-kitty10.
+Active launcher: run-kitty11-transparent.sh.
+Active binary version: simulide-kitty11.

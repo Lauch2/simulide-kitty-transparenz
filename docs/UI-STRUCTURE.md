@@ -363,8 +363,9 @@ Work folder: /tmp/simulide-v2 (everything only there,
 real configs untouched). Patch files lie in the
 extracted tree under extracted/squashfs-root/usr/bin/
 (simulide.orig original, simulide-alpha0,
-simulide-alpha115, simulide-kitty, simulide-kitty2 to
-simulide-kitty5). The launchers copy the respectively
+simulide-alpha115, simulide-kitty to simulide-kitty11 -
+canvas color and icon whitening in the newest patch,
+see the transparency guide). The launchers copy the respectively
 chosen patch version into the slot usr/bin/simulide
 on start.
 

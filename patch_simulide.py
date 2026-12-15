@@ -3,7 +3,8 @@
 
 Produces from the untouched AppImage binary (simulide.orig)
 the patched version with exactly the bytes of the verified
-simulide-kitty10 from the development history.
+simulide-kitty11 from the development history (kitty10 plus
+the icon-whitening patch in ThemeManager::invertPixmap).
 
 All changes sit in the ThemeManager constructor of the
 binary (immediate values, file offset equals virtual
@@ -14,7 +15,7 @@ wrongly. The offsets apply to the binary from
 SimulIDE_2-R261223_Lin64.
 
 Usage:
-  python3 patch_simulide.py simulide.orig simulide-kitty10
+  python3 patch_simulide.py simulide.orig simulide-kitty11
   python3 patch_simulide.py simulide.orig out.bin --canvas 221f35
 
 --canvas RRGGBB sets the canvas fill color (darkColors[0]
@@ -47,6 +48,19 @@ SITES = [
 ]
 CANVAS_SITES = [0x164317, 0x164342]
 
+# Icon whitening in ThemeManager::invertPixmap (kitty11):
+# bypass both gray checks and turn the alpha mask into an
+# OR with 0x00FFFFFF, so every non-transparent pixel becomes
+# pure white with its alpha preserved. Sites (offset, orig
+# bytes, target bytes):
+ICON_SITES = [
+    (0x164862, "74", "eb"),          # je gray-check 1 to jmp
+    (0x1648ad, "75", "90"),          # jne gray-check 2 to nop (1)
+    (0x1648ae, "b5", "90"),          # jne gray-check 2 to nop (2, rel8 byte)
+    (0x1648c7, "25000000ff", "0dffffff00"),  # and alpha mask to or white
+]
+
+
 
 def main():
     if len(sys.argv) not in (3, 5):
@@ -75,6 +89,15 @@ def main():
             return 1
         repl = bytes.fromhex(final_hex)
         data[offset:offset + len(repl)] = repl
+    for offset, orig_hex, final_hex in ICON_SITES:
+        want = bytes.fromhex(orig_hex)
+        have = bytes(data[offset:offset + len(want)])
+        if have != want:
+            print(f"ERROR: icon site {hex(offset)} differs: "
+                  f"expected {orig_hex}, found {have.hex()}")
+            return 1
+        repl = bytes.fromhex(final_hex)
+        data[offset:offset + len(repl)] = repl
     if canvas_hex is not None:
         r = int(canvas_hex[0:2], 16)
         g = int(canvas_hex[2:4], 16)
@@ -86,7 +109,7 @@ def main():
     with open(out_path, "wb") as fh:
         fh.write(bytes(data))
     print(f"written: {out_path} ({len(data)} bytes)")
-    print("next step: place the file as simulide-kitty10 in")
+    print("next step: place the file as simulide-kitty11 in")
     print("extracted/squashfs-root/usr/bin/ of the work directory")
     return 0
 
