@@ -1,26 +1,27 @@
 #!/usr/bin/env bash
-# Kitty-Transparenz fuer SimulIDE V2 (gepatcht, natives Wayland).
+# Kitty transparency for SimulIDE V2 (patched, native Wayland).
 #
-# Wie Kitty background_opacity 0.45: Nur der Hintergrund ist
-# halbtransparent (Alpha 115 = 0.45), Text und Icons bleiben
-# voll deckend. Umsetzung in drei Schichten, alles in /tmp:
-#   1. Binary-Patch: Canvas- und Palette-Hintergrundfarben auf
-#      Alpha 115 (usr/bin/simulide im extrahierten Baum,
-#      Original als simulide.orig, Alpha-0-Version als
+# Like kitty background_opacity 0.45: only the background is
+# semi-transparent (alpha 115 = 0.45), text and icons stay
+# fully opaque. Implementation in three layers, all under /tmp:
+#   1. Binary patch: canvas and palette background colors to
+#      alpha 115 (usr/bin/simulide in the extracted tree,
+#      original as simulide.orig, alpha-0 version as
 #      simulide-alpha0).
-#   2. kitty.qss: Widget-Flaechen transparent, so dass die
-#      getoente Palette/Canvas den 0.45-Hintergrund liefert.
-#      Menues/Popups bleiben fast deckend (Lesbarkeit).
-#   3. Natives Wayland statt XWayland: System-Qt 5.15.19 zuerst
-#      laden (/usr/lib vor dem /tmp-Paket in LD_LIBRARY_PATH)
-#      plus Wayland-Plugin aus /tmp/simulide-v2/wayland-pkg.
-#      Die gebuendelte Qt 5.15.3 des AppImages kann das 5.15.19
-#      Plugin nicht laden (Absturz/Load-Fehler, getestet).
-# Keine Fenster-Opacity noetig: Hyprland-Opacity bleibt 1.0,
-# die Transparenz steckt in den gemalten Hintergrundfarben.
+#   2. kitty.qss: widget surfaces transparent, so the tinted
+#      palette/canvas provides the 0.45 background. Menus and
+#      popups stay almost opaque (readability).
+#   3. Native Wayland instead of XWayland: load system Qt
+#      5.15.19 first (/usr/lib before the /tmp package in
+#      LD_LIBRARY_PATH) plus the Wayland plugin from
+#      /tmp/simulide-v2/wayland-pkg. The bundled Qt 5.15.3 of
+#      the AppImage cannot load the 5.15.19 plugin
+#      (crash/load failure, tested).
+# No window opacity needed: Hyprland opacity stays 1.0,
+# the transparency lives in the painted background colors.
 #
 # Start: /tmp/simulide-v2/run-kitty-transparent.sh
-# Stop:  Fenster schliessen. Log: kitty-transparent.log
+# Stop:  close the window. Log: kitty-transparent.log
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -52,7 +53,7 @@ hyprctl clients -j 2>/dev/null | python3 -c "import json,sys; [print(c.get('addr
 
 setsid "$BIN" -stylesheet "$HERE/kitty.qss" >"$HERE/kitty-transparent.log" 2>&1 < /dev/null &
 APP_PID=$!
-echo "Kitty-Modus SimulIDE V2 gestartet (PID $APP_PID), warte auf Fenster ..."
+echo "Kitty mode SimulIDE V2 started (PID $APP_PID), waiting for window ..."
 
 APP_PID="$APP_PID" BEFORE="$BEFORE" python3 - <<'PYEOF'
 import json, os, subprocess, sys, time
@@ -79,11 +80,11 @@ for _ in range(150):
     if win:
         break
 if not win:
-    print("FEHLER: kein Fenster (siehe kitty-transparent.log)", file=sys.stderr)
+    print("ERROR: no window (see kitty-transparent.log)", file=sys.stderr)
     sys.exit(1)
-print("Fenster:", win.get("title"), "| xwayland:", win.get("xwayland"), "| pid:", win.get("pid"))
+print("Window:", win.get("title"), "| xwayland:", win.get("xwayland"), "| pid:", win.get("pid"))
 if win.get("xwayland"):
-    print("WARNUNG: Fenster ist XWayland, kein natives Wayland - dann greift die Hintergrund-Alpha nicht wie vorgesehen.", file=sys.stderr)
+    print("WARNING: window is XWayland, not native Wayland - background alpha will not apply as intended.", file=sys.stderr)
 else:
-    print("Kitty-Transparenz aktiv (Hintergrund Alpha 0.45, Text deckend).")
+    print("Kitty transparency active (background alpha 0.45, text opaque).")
 PYEOF

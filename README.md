@@ -1,173 +1,172 @@
-# SimulIDE V2 Kitty-Transparenz
+# SimulIDE V2 Kitty Transparency
 
-Reproduzierbare Einrichtung: SimulIDE 2 (AppImage) mit
-halbtransparentem Hintergrund im Kitty-Stil, abschliessend
-an die Anzeige des daneben offenen Kitty-Fensters
-angeglichen (gleiche Flaechenfarbe ueber jedem
-Hintergrund). Alle Schritte wurden an einer laufenden
-Installation durchgemessen; die vollstaendige Begruendung
-jedes Schritts, alle Sackgassen und die Verallgemeinerung
-auf andere Transparenzwerte stehen in
-docs/TRANSPARENZ-ANLEITUNG.md. Die Architektur der
-Programmoberflaeche selbst beschreibt docs/UI-STRUKTUR.md.
+Reproducible setup: SimulIDE 2 (AppImage) with a
+semi-transparent background in the kitty style, finally
+matched to the display color of the kitty window open
+next to it (same surface color over every background).
+Every step was measured on a running installation; the
+full reasoning behind each step, all dead ends, and the
+generalization to other transparency values are in
+docs/TRANSPARENCY-GUIDE.md. The architecture of the
+program surface itself is described in
+docs/UI-STRUCTURE.md.
 
-Ergebnis vorab (gemessen, Iteration 21):
-- Ueber Uni-Hintergrund (35,30,60) lesen alle Flaechen
-  (Leisten, Tab-Leiste, Suche, Baum, Editor, Info, Log)
-  (33,30,51) bis Canvas (35,31,55) gegenueber Kitty
-  (34,31,53) - Abweichung ein bis zwei Punkte.
-- Ueber hellem und dunklem Uni-Hintergrund bleiben die
-  durchscheinenden Flaechen exakt gleichauf mit Kitty;
-  nur Canvas-Fuellung und Baum-Schiene weichen als
-  deckende Malwege ab (in der Doku quantifiziert).
+Result upfront (measured, iteration 21):
+- Over solid background (35,30,60) every surface (bars,
+  tab bar, search, tree, editor, info, log) reads
+  (33,30,51) to canvas (35,31,55) versus kitty
+  (34,31,53) - deviation one to two points.
+- Over bright and dark solid backgrounds the see-through
+  surfaces stay exactly level with kitty; only the
+  canvas fill and the tree scrollbar track deviate as
+  opaque paint paths (quantified in the guide).
 
-## Voraussetzungen
+## Prerequisites
 
-- Linux mit Hyprland und Kitty (die Anleitung ist fuer
-  diese Kombination geschrieben; die Patch- und
-  Stylesheet-Mechanik ist desktopunabhaengig).
-- System-Qt 5.15.19 (Arch: Paket qt5-base), Python 3
-  mit PIL nur fuer die optionalen Messtests.
-- SimulIDE 2 AppImage, Dateiname
-  SimulIDE_2-R261223_Lin64 (Download ueber simulide.com).
-  Die Patch-Offsets gelten fuer genau diese Binary.
-- Arch-Paket qt5-wayland 5.15.19+kde+r55-1 aus dem
-  Extra-Repo (nur als Datei nach /tmp geholt, nichts
-  wird installiert):
+- Linux with Hyprland and kitty (this guide was written
+  for that combination; the patch and stylesheet
+  mechanics are desktop-independent).
+- System Qt 5.15.19 (Arch package qt5-base), Python 3
+  with PIL only for the optional measurement tests.
+- SimulIDE 2 AppImage, file name
+  SimulIDE_2-R261223_Lin64 (download via simulide.com).
+  The patch offsets apply to exactly this binary.
+- Arch package qt5-wayland 5.15.19+kde+r55-1 from the
+  extra repo (fetched as a file into /tmp only, nothing
+  is installed):
   https://geo.mirrorservice.org/sites/ftp.archlinux.org/extra/os/x86_64/qt5-wayland-5.15.19+kde+r55-1-x86_64.pkg.tar.zst
 
-## Arbeitsordner anlegen
+## Work directory layout
 
-Hier als WORKDIR bezeichnet; der Launcher ist relativ
-zum eigenen Ablageort aufgebaut und funktioniert in
-jedem beliebigen Ordner, solange die Struktur stimmt:
+Called WORKDIR below; the launcher is built relative to
+its own location and works in any directory as long as
+the structure matches:
 
-- WORKDIR/ (dieses Repo klonen oder kopieren)
-- WORKDIR/extracted/squashfs-root/ (entpacktes AppImage)
-- WORKDIR/wayland-pkg/extracted-wayland/ (entpacktes
-  qt5-wayland-Paket)
+- WORKDIR/ (clone or copy this repo)
+- WORKDIR/extracted/squashfs-root/ (extracted AppImage)
+- WORKDIR/wayland-pkg/extracted-wayland/ (extracted
+  qt5-wayland package)
 
-## Schritt 1: AppImage entpacken
+## Step 1: Extract the AppImage
 
-AppImage mit seinem Auspackschalter im Ordner extracted
-ausfuehren - es entsteht squashfs-root mit usr/bin/
-(der Binary), usr/lib (gebuendelte Qt 5.15.3) und
-usr/plugins (nur XCB). Die Binary dort als
+Run the AppImage with its extract switch in the
+extracted folder - it creates squashfs-root with
+usr/bin/ (the binary), usr/lib (bundled Qt 5.15.3) and
+usr/plugins (XCB only). Save the binary there as
 WORKDIR/extracted/squashfs-root/usr/bin/simulide.orig
-sichern (Kopie, unveraendert lassen). Das beigelegte
-Tarball mit data/ und examples/ wird vom Programm zur
-Laufzeit aus dem AppImage-Kontext gelesen; im
-entpackten Baum liegen die Daten aus der Auspackung
-mit vor.
+(a copy, leave it untouched). The bundled tarball with
+data/ and examples/ is read by the program from the
+AppImage context at runtime; in the extracted tree the
+data from the extraction is present alongside.
 
-## Schritt 2: Wayland-Plugin bereitstellen
+## Step 2: Provide the Wayland plugin
 
-Die gebuendelte Qt 5.15.3 kann das moderne
-Wayland-Plugin nicht laden (getestet: Absturz). Darum
-das qt5-wayland-Paket nur ins lokale Verzeichnis
-entpacken - die Struktur muss danach so aussehen:
+The bundled Qt 5.15.3 cannot load the modern Wayland
+plugin (tested: crash). Therefore only extract the
+qt5-wayland package into the local directory - the
+resulting structure must look like this:
 WORKDIR/wayland-pkg/extracted-wayland/usr/lib/qt/plugins/
-mit dem platforms-Ordner darin. Installiert wird
-nichts; zur Laufzeit liefert die System-Qt 5.15.19 die
-Bibliotheken und das /tmp-Plugin das Wayland-Backend.
+with the platforms folder inside. Nothing is installed;
+at runtime the system Qt 5.15.19 provides the libraries
+and the /tmp plugin provides the Wayland backend.
 
-## Schritt 3: Binary patchen
+## Step 3: Patch the binary
 
-Aus dem Original die Ziel-Binary erzeugen (16 Farb-Sites
-im ThemeManager-Konstruktor, siehe Doku Abschnitt 3):
+Build the target binary from the original (16 color
+sites in the ThemeManager constructor, see guide
+section 3):
 
     python3 patch_simulide.py \
       extracted/squashfs-root/usr/bin/simulide.orig \
       extracted/squashfs-root/usr/bin/simulide-kitty10
 
-Das Skript prueft jede Site gegen die Original-Bytes
-und bricht ab, wenn die Eingabedatei nicht passt. Mit
---canvas RRGGBB (6 Hex-Zeichen, z. B. --canvas 221f35)
-laesst sich die Canvas-Fuellfarbe fuer einen anderen
-Zielton setzen; Standard ist der Kitty-Angleichungswert
-(34,31,53) der Doku.
+The script verifies every site against the original
+bytes and aborts if the input does not match. With
+--canvas RRGGBB (6 hex digits, e.g. --canvas 221f35)
+the canvas fill color can be set for a different
+target tone; the default is the kitty-matched value
+(34,31,53) from the guide.
 
-## Schritt 4: Starten
+## Step 4: Start
 
-Alte SimulIDE-Instanz schliessen, backup.sim2 im
-Arbeitsordner loeschen, dann:
+Close any running SimulIDE instance, delete
+backup.sim2 in the work directory, then:
 
     ./run-kitty10-transparent.sh
 
-Der Launcher kopiert die Patch-Version in den Slot
-usr/bin/simulide, biegt HOME und XDG-Pfade in die
-Sandbox unter WORKDIR um (die simulide.ini lebt nur
-dort, theme=1 wird gesetzt), startet nativ unter
-Wayland mit kitty.qss und meldet das Fenster. Er
-setzt keine Hyprland-Opacity - die Transparenz steckt
-in den gemalten Farben (Patch plus Stylesheet plus
-Hauptfenster-Schicht rgba(25,26,36,0.32)).
+The launcher copies the patched version into the slot
+usr/bin/simulide, redirects HOME and the XDG paths
+into the sandbox under WORKDIR (the simulide.ini lives
+only there, theme=1 is seeded), starts natively under
+Wayland with kitty.qss and reports the window. It sets
+no Hyprland opacity - the transparency lives in the
+painted colors (patch plus stylesheet plus the main
+window layer rgba(25,26,36,0.32)).
 
-## Schritt 5: Verifikation (optional, empfohlen)
+## Step 5: Verification (optional, recommended)
 
-Wie in der Doku Abschnitt 7: Uni-Hintergruende per
-swaybg im Farbmodus setzen (WAYLAND_DISPLAY muss
-wayland-1 sein, sonst malt swaybg nicht), beide
-Fenster per grim aufnehmen und die Flaechen-Mediane
-mit measure-areas945.py (945er-Geometrie) bzw.
-measure-areas.py (1902er-Geometrie) auswerten.
-Erwartung ueber Uni (35,30,60): Kitty (34,31,53),
-SimulIDE-Flaechen (33,30,51) bis (35,31,55).
-Danach den Original-Hintergrund zuruecksetzen
-(swaybg mit dem Befehl aus der eigenen Hyprland-
-Config, typisch swaybg -i mit der Tapeten-Datei).
+As in guide section 7: set solid backgrounds via
+swaybg in color mode (WAYLAND_DISPLAY must be
+wayland-1, otherwise swaybg does not paint), capture
+both windows with grim and evaluate the surface
+medians with measure-areas945.py (945 geometry) or
+measure-areas.py (1902 geometry). Expectation over
+solid (35,30,60): kitty (34,31,53), SimulIDE surfaces
+(33,30,51) to (35,31,55). Afterwards restore the
+original background (swaybg with the command from
+your own Hyprland config, typically swaybg -i with
+the wallpaper file).
 
-## Andere Transparenzwerte
+## Other transparency values
 
-Kitty-Seite: background_opacity in kitty.conf aendern.
-SimulIDE-Seite: Die wirksame Deckkraft des Stapels
-folgt der Hauptfenster-Schicht in kitty.qss (letzte
-QMainWindow-Regel der Datei). Zwei Uni-Messungen
-(ein dunkler, ein heller Hintergrund) geben wirksame
-Deckkraft und Eigenfarbe beider Fenster; aus der
-Kalibriertabelle in der Doku (Abschnitt 10) die
-Schicht interpolieren, Canvas-RGB auf den Kitty-Ton
-ueber dem Referenzhintergrund setzen (Schritt 3 mit
---canvas), Griff-Farbe der Baum-Scrollbars auf
-1.05 mal Zielton. Vollstaendige Formeln, Beispiele
-und Fehlerliste: docs/TRANSPARENZ-ANLEITUNG.md
-Abschnitte 8 bis 11.
+Kitty side: change background_opacity in kitty.conf.
+SimulIDE side: the effective opacity of the stack
+follows the main window layer in kitty.qss (last
+QMainWindow rule in the file). Two solid measurements
+(one dark, one bright background) give the effective
+opacity and effective color of both windows; from the
+calibration table in the guide (section 10)
+interpolate the layer, set the canvas RGB to the
+kitty tone over the reference background (step 3 with
+--canvas), and the tree scrollbar grip color to
+1.05 times the target tone. Full formulas, worked
+example and error list: docs/TRANSPARENCY-GUIDE.md
+sections 8 to 11.
 
-## Dateiuebersicht
+## File overview
 
-- README.md: diese Anleitung.
-- patch_simulide.py: Binary aus dem Original bauen.
-- run-kitty10-transparent.sh: Starten (Slot-Kopie,
-  Sandbox, Wayland-Umgebung, Fensterwarten).
-- kitty.qss: Stylesheet (539 Zeilen, Iterationen 1
-  bis 21 als Anhaenge; wirksame Endregeln in Doku
-  Anhang B). Nur ans Ende anhaengen, nie mittlere
-  Bloecke als allein wirksam betrachten.
+- README.md: this guide.
+- patch_simulide.py: build the binary from the original.
+- run-kitty10-transparent.sh: start (slot copy,
+  sandbox, Wayland environment, window wait).
+- kitty.qss: stylesheet (539 lines, iterations 1 to
+  21 as appends; effective final rules in guide
+  appendix B). Only ever append at the end, never
+  treat middle blocks as solely effective.
 - measure-areas945.py, measure-areas.py, measure2.py:
-  Flaechen-Messung per Screenshot-Median.
-- docs/TRANSPARENZ-ANLEITUNG.md: vollstaendige
-  Herleitung, alle Messwerte, Sackgassen,
-  Reproduktionsrezept fuer beliebige Transparenz.
-- docs/UI-STRUKTUR.md: Architektur der
-  SimulIDE-Oberflaeche (Klassen, Layout,
-  ThemeManager-Farben) als Hintergrundwissen.
+  surface measurement from screenshot medians.
+- docs/TRANSPARENCY-GUIDE.md: full derivation, all
+  measured values, dead ends, reproduction recipe
+  for arbitrary transparency.
+- docs/UI-STRUCTURE.md: architecture of the SimulIDE
+  surface (classes, layout, ThemeManager colors) as
+  background knowledge.
 
-## Fehlerbehebung (Kurzform)
+## Troubleshooting (short form)
 
-- Fenster ist XWayland: LD_LIBRARY_PATH-Reihenfolge
-  pruefen (System-Qt zuerst), QT_QPA_PLATFORM muss
-  wayland sein. Details Doku Abschnitt 11.
-- Alte Binary laeuft trotz neuem Launcher: alte
-  Instanz nicht beendet (Slot-Kopie scheitert still).
-  md5sum von Slot und Patch-Datei vergleichen.
-- Messung ohne Flaechenfarbe oder Index-Fehler:
-  Fenstergeometrie hat sich geaendert; Boxen zur
-  aktuellen Geometrie waehlen (Doku Anhang C).
-- Uni-Hintergrund bleibt schwarz: swaybg ohne
-  WAYLAND_DISPLAY gestartet. Mit WAYLAND_DISPLAY
-  neu starten und Desktop-Pixel verifizieren.
+- Window is XWayland: check LD_LIBRARY_PATH order
+  (system Qt first), QT_QPA_PLATFORM must be wayland.
+  Details: guide section 11.
+- Old binary runs despite new launcher: previous
+  instance was not closed (slot copy fails silently).
+  Compare md5sum of slot and patch file.
+- Measurement without surface color or index error:
+  window geometry changed; choose boxes for the
+  current geometry (guide appendix C).
+- Solid background stays black: swaybg started
+  without WAYLAND_DISPLAY. Restart with
+  WAYLAND_DISPLAY set and verify the desktop pixel.
 
-Lizenzhinweis: SimulIDE selbst steht unter AGPL-3.0;
-dieses Repo enthaelt keinerlei Programmcode von
-SimulIDE, nur ein Byte-Patch-Skript fuer die
-offizielle Binary, ein Stylesheet und Doku.
+License note: SimulIDE itself is AGPL-3.0; this repo
+contains no SimulIDE program code, only a byte patch
+script for the official binary, a stylesheet and docs.

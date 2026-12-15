@@ -1,8 +1,8 @@
-/* Transparent-Modus v3: Hintergrund ueberall entfernt.
-   Alle Flaechen transparent oder nur Resta-alpha, Text/Icons/Borders bleiben.
-   Canvas-Fuellung ist in simulide-patched per Binary-Patch auf Alpha 0
-   gesetzt (dark[0]/light[0] + Palette Base/Window/Button).
-   Menues behalten fast deckenden Grund, sonst unleserlich als Popup. */
+/* Transparent mode v3: background removed everywhere.
+   All surfaces transparent or only residual alpha, text/icons/borders stay.
+   Canvas fill is set to alpha 0 in simulide-patched by binary patch
+   (dark[0]/light[0] + palette Base/Window/Button).
+   Menus keep an almost opaque ground, otherwise unreadable as popups. */
 
 QWidget, QMainWindow, QDialog {
     background-color: transparent;
@@ -170,8 +170,8 @@ QDockWidget {
     background-color: transparent;
 }
 
-/* Kitty-Abgleich (current-theme.conf): Tabs, Selection, Buttons.
-   Spaetere Regeln ueberschreiben die Basis oben. */
+/* Kitty alignment (current-theme.conf): tabs, selection, buttons.
+   Later rules override the base above. */
 QTabBar::tab:selected {
     background-color: #7aa2f7;
     color: #16161e;
@@ -208,8 +208,8 @@ QToolBar {
     color: #c0caf5;
 }
 
-/* Iteration 1 (Nutzer-Feedback): Liste/Editor dunkler, Log nur leicht dunkler.
-   Canvas-Aufhellung kommt aus Patch v5 (#24283b). */
+/* Iteration 1 (user feedback): list/editor darker, log only slightly darker.
+   Canvas brightening comes from patch v5 (#24283b). */
 QTreeView, QTreeWidget, QListView, QListWidget {
     background-color: rgba(26, 27, 38, 0.72);
 }
@@ -230,8 +230,8 @@ QTextEdit QAbstractScrollArea {
     background-color: rgba(26, 27, 38, 0.55);
 }
 
-/* Iteration 2: alle Bereiche an die Top-Leiste angleichen.
-   Zielwert leere Top-Leiste: Median RGB (30,31,43). */
+/* Iteration 2: align all areas to the top bar.
+   Target value empty top bar: median RGB (30,31,43). */
 QTreeView, QTreeWidget, QListView, QListWidget {
     background-color: rgba(26, 27, 38, 0.88);
 }
@@ -255,8 +255,8 @@ QDockWidget {
     background-color: rgba(26, 27, 38, 0.50);
 }
 
-/* Iteration 3: Liste/Editor zurueckgenommen (waeren zu dunkel geworden),
-   Logbereich unveraendert aus Iteration 2 (0.85). */
+/* Iteration 3: list/editor taken back (would have become too dark),
+   log area unchanged from iteration 2 (0.85). */
 QTreeView, QTreeWidget, QListView, QListWidget {
     background-color: rgba(26, 27, 38, 0.65);
 }
@@ -271,9 +271,9 @@ QPlainTextEdit QAbstractScrollArea {
     background-color: rgba(26, 27, 38, 0.68);
 }
 
-/* Iteration 4: Liste heller zurueck, Editor-Viewport gezielt abdunkeln.
-   #qt_scrollarea_viewport trifft den Viewport aller ScrollAreas
-   (Editor, Liste, Log) - deshalb Widget-Overlays daneben reduziert. */
+/* Iteration 4: list brighter again, editor viewport specifically darkened.
+   #qt_scrollarea_viewport hits the viewport of all scroll areas
+   (editor, list, log) - therefore widget overlays next to it reduced. */
 QTreeView, QTreeWidget, QListView, QListWidget {
     background-color: rgba(26, 27, 38, 0.35);
 }
@@ -287,9 +287,9 @@ QAbstractScrollArea, #qt_scrollarea_viewport {
     background-color: rgba(26, 27, 38, 0.55);
 }
 
-/* Iteration 5: uebrige Bereiche an die Top-Leiste angleichen.
-   Nicht anfassen: Component-List (QTree, perfekt) und Log
-   (QTextEdit/OutPanelText-Viewport, perfekt). */
+/* Iteration 5: align the remaining areas to the top bar.
+   Do not touch: component list (QTree, perfect) and log
+   (QTextEdit/OutPanelText viewport, perfect). */
 CodeEditor, CodeEditor QWidget, CodeEditor QAbstractScrollArea {
     background-color: rgba(26, 27, 38, 0.55);
 }
@@ -303,9 +303,9 @@ RamTable, PlotDisplay {
     background-color: rgba(26, 27, 38, 0.45);
 }
 
-/* Iteration 6: nur Editor-Viewport und Simulationsinfo abdunkeln.
-   #qt_scrollarea_viewport als Nachfahre von CodeEditor gehoert nur
-   zum Editor-Viewport (Liste/Log behalten ihre perfekten Werte). */
+/* Iteration 6: darken only editor viewport and simulation info.
+   #qt_scrollarea_viewport as a descendant of CodeEditor belongs only
+   to the editor viewport (list/log keep their perfect values). */
 CodeEditor #qt_scrollarea_viewport {
     background-color: rgba(26, 27, 38, 0.85);
 }
@@ -316,9 +316,9 @@ InfoWidget {
     background-color: rgba(26, 27, 38, 0.85);
 }
 
-/* Iteration 7: leere Editor-Tabflaeche + InfoWidget-Kinder abdunkeln.
-   Die helle rechte Flaeche ist die Tab-Pane ohne geoeffnete Datei;
-   InfoWidget-Labels haben eigene .ui-Paletten. */
+/* Iteration 7: empty editor tab surface + InfoWidget children darkened.
+   The bright right surface is the tab pane without an open file;
+   InfoWidget labels have their own .ui palettes. */
 QTabWidget::pane {
     background-color: rgba(26, 27, 38, 0.75);
 }
@@ -332,9 +332,9 @@ InfoWidget, InfoWidget QWidget, InfoWidget QLabel {
     background-color: rgba(26, 27, 38, 0.85);
 }
 
-/* Iteration 8: Component-List wieder aufhellen (Tab-Pane hatte sie
-   mit abgedunkelt), InfoWidget-Labels transparent fuer einheitliche
-   Flaeche ohne dunkle Boxen um Buchstaben. Log/Editor/Canvas unveraendert. */
+/* Iteration 8: component list brightened again (the tab pane had
+   darkened it), InfoWidget labels transparent for a uniform
+   surface without dark boxes around letters. Log/editor/canvas unchanged. */
 QTreeView, QTreeWidget, QListView, QListWidget {
     background-color: rgba(26, 27, 38, 0.10);
 }
@@ -348,12 +348,11 @@ InfoWidget QLabel {
     background-color: transparent;
 }
 
-/* Iteration 9: Komponentenliste vollstaendig einheitlich.
-   Scrollbar-Schiene im Baum und Tab-Leiste des Seitenpanels
-   auf denselben Alpha-Stapel wie die Baumflaeche bringen
-   (Pane 0.75 + Widget 0.10 + Flaeche 0.15). Kategorien und
-   Suchfeld waren bereits gleichauf (TreeItem-Brush wird von
-   der transparenten ::item-Regel ueberschrieben). */
+/* Iteration 9: component list fully uniform.
+   Bring the scrollbar track in the tree and the tab bar of the side panel
+   onto the same alpha stack as the tree surface
+   (pane 0.75 + widget 0.10 + surface 0.15).
+   Track and tab bar were the only outliers (measured). */
 QTreeWidget QScrollBar, QTreeView QScrollBar {
     background-color: rgba(26, 27, 38, 0.15);
 }
@@ -362,9 +361,9 @@ QSplitter QTabWidget QTabBar::tab:selected {
     background-color: rgba(26, 27, 38, 0.80);
 }
 
-/* Iteration 10: Scrollbar-Schiene selbst (sub-page/add-page)
-   im Baum gleichziehen - Widget-Hintergrund allein malt die
-   Schiene in Fusion nicht. Gleiches Alpha 0.15 wie Viewport. */
+/* Iteration 10: align the scrollbar track itself (sub-page/add-page)
+   in the tree - widget background alone does not paint the
+   track in Fusion. Same alpha 0.15 as the viewport. */
 QTreeWidget QScrollBar::sub-page:vertical,
 QTreeView QScrollBar::sub-page:vertical,
 QTreeWidget QScrollBar::add-page:vertical,
@@ -376,26 +375,24 @@ QTreeView QScrollBar::add-page:horizontal {
     background-color: rgba(26, 27, 38, 0.15);
 }
 
-/* Rot-Diagnose entfernt (Iteration 11: Window-Alpha im Patch). */
+/* Red diagnostic removed (iteration 11: window alpha in patch). */
 
-/* Iteration 12: Scrollbar-Widget-Hintergrund im Baum mit
-   hoeherer Spezifitaet als die Basisregel
-   QScrollBar:vertical (transparent) - sonst gewinnt die
-   Basis. Fusion malt die Schiene als halbdeckende Schicht
-   ueber den Widget-Hintergrund, daher wirkt das Alpha
-   gedaempft. Gleiches Alpha wie der Tree-Viewport. */
+/* Iteration 12: scrollbar widget background in the tree with
+   higher specificity than the base rule
+   QScrollBar:vertical (transparent) - otherwise the base wins.
+   Fusion paints the track as a semi-opaque layer over the
+   widget background, so the alpha is damped. Same alpha as the tree viewport. */
 QTreeWidget QScrollBar:vertical, QTreeView QScrollBar:vertical,
 QTreeWidget QScrollBar:horizontal, QTreeView QScrollBar:horizontal {
     background-color: rgba(26, 27, 38, 0.15);
 }
 
-/* Iteration 13: Die Scrollbar-Schiene im Baum folgt der
-   Handle-Farbe (Fusion leitet die Schienenfarbe aus der
-   Handle-Regel ab und malt sie dunkler um 105). Handle-
-   Farbe so gewaehlt, dass die Schiene auf der Baumflaeche
-   liegt; leicht transparent, damit sie der Tapete wie die
-   Baumflaeche folgt. Griff bleibt ueber die Outline-Linie
-   erkennbar. */
+/* Iteration 13: the scrollbar track in the tree follows the
+   handle color (Fusion derives the track color from the
+   handle rule and paints it darker by 105). Handle color
+   chosen so the track lands on the tree surface; slightly
+   transparent so it follows the wallpaper like the tree surface.
+   The grip stays recognizable via its outline. */
 QTreeWidget QScrollBar::handle:vertical,
 QTreeView QScrollBar::handle:vertical,
 QTreeWidget QScrollBar::handle:horizontal,
@@ -403,15 +400,14 @@ QTreeView QScrollBar::handle:horizontal {
     background-color: rgba(38, 40, 52, 0.85);
 }
 
-/* Iteration 14: Vollangleichung. Alle Bereiche zeigen nur
-   noch die Palette-Window-Schicht (Alpha 115) ueber der
-   Tapete. Zusatzschichten aus Iterationen 1-13 auf
-   transparent zurueckgesetzt. Log: einzelne Schicht 0.44
-   ueber seiner (35,30,60)-Basis. Canvas per Patch kitty7
-   (darkColors[0] Alpha 0) ebenfalls nur noch Viewport-
-   Hintergrund. Scrollbar-Griffe der Hauptbereiche auf
-   rgba(27,28,40,0.18) (Fusion leitet die Schienenfarbe
-   aus der Handle-Farbe ab). */
+/* Iteration 14: full alignment. All areas show only
+   the palette window layer (alpha 115) over the
+   wallpaper. Extra layers from iterations 1-13 reset to
+   transparent. Log: single layer 0.44 over its (35,30,60) base.
+   Canvas via patch kitty7 (darkColors[0] alpha 0) likewise only
+   viewport background. Scrollbar handles of the main areas to
+   rgba(27,28,40,0.18) (Fusion derives the track color
+   from the handle color). */
 QTabWidget::pane {
     background-color: transparent;
 }
@@ -470,14 +466,13 @@ OutPanelText {
     background-color: rgba(26, 27, 38, 0.40);
 }
 
-/* Iteration 15: Restangleichung auf Leistenton (40,35,65)
-   ueber Uni-Hintergrund (35,30,60). Canvas ist per Patch
-   kitty9 deckend exakt dieser Ton (QColor(uint) ignoriert
-   das Alpha-Byte, daher RGB-Wahl). Log-Viewport: einzelne
-   Schicht rgba(45,40,70,0.5) ueber der (35,30,60)-Basis
-   ergibt exakt (40,35,65). Griffe der Haupt-Scrollbars
-   auf rgba(42,37,66,0.9), deren Schienen-Ableitung
-   (darker 105) dann ebenfalls auf dem Zielton liegt. */
+/* Iteration 15: final alignment to the bar tone (40,35,65)
+   over solid background (35,30,60). Canvas is exactly this tone
+   via patch kitty9 (opaque; QColor(uint) ignores the alpha byte,
+   hence the RGB choice). Log viewport: single layer
+   rgba(45,40,70,0.5) over the (35,30,60) base yields exactly
+   (40,35,65). Handles of the main scrollbars to rgba(42,37,66,0.9),
+   whose track derivation (darker 105) then also lands on the target tone. */
 OutPanelText {
     background-color: transparent;
 }
@@ -504,12 +499,12 @@ CodeEditor QScrollBar::handle:horizontal {
     background-color: rgba(42, 37, 66, 0.35);
 }
 
-/* Iteration 18: Angleichung an das Kitty-Fenster daneben
-   (gemessen (34,31,53) ueber Uni (35,30,60), Deckkraft
-   Kitty 0.45). Hauptfenster bekommt eine einzige Schicht
-   rgba(26,27,38,0.45); alle transparenten Flaechen darueber
-   folgen ihr. Canvas per Patch kitty10 exakt (34,31,53).
-   Baum-Griff auf die neue Schienenfarbe nachgezogen. */
+/* Iteration 18: alignment to the kitty window next door
+   (measured (34,31,53) over solid (35,30,60), kitty opacity
+   0.45). Main window gets a single layer
+   rgba(26,27,38,0.45); all transparent surfaces above it
+   follow. Canvas via patch kitty10 exactly (34,31,53).
+   Tree grip retuned to the new track color. */
 QMainWindow {
     background-color: rgba(26, 27, 38, 0.45);
 }
